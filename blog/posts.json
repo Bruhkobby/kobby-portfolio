@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "slug": "how-many-design-revisions-are-fair",
+      "title": "How Many Design Revisions Are Fair?",
+      "date": "2026-12-02",
+      "category": "Working Together",
+      "status": "live",
+      "source": "file"
+    },
+    {
       "slug": "what-colours-say-about-your-brand",
       "title": "What Colours Say About Your Brand (and How to Choose Yours)",
       "date": "2026-11-29",
@@ -70,14 +78,6 @@
       "date": "2026-10-17",
       "category": "Branding",
       "status": "live",
-      "source": "file"
-    },
-    {
-      "slug": "how-many-design-revisions-are-fair",
-      "title": "How Many Design Revisions Are Fair?",
-      "date": "2026-12-02",
-      "category": "Working Together",
-      "status": "scheduled",
       "source": "file"
     },
     {

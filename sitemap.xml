@@ -38,9 +38,15 @@
   <!-- blog:start -->
   <url>
     <loc>https://bruhkobby.github.io/kobby-portfolio/blog.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/blog/how-many-design-revisions-are-fair.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bruhkobby.github.io/kobby-portfolio/blog/what-colours-say-about-your-brand.html</loc>
