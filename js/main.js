@@ -14,41 +14,41 @@
   }
 
   /* ---------- Footer year ---------- */
-  document.querySelectorAll("[data-year]").forEach(function (el) {
+  document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = new Date().getFullYear();
   });
 
   /* ---------- Active nav link ---------- */
-  var page = document.body.getAttribute("data-page");
-  document.querySelectorAll("[data-nav]").forEach(function (link) {
-    var href = link.getAttribute("href") || "";
-    var name = href.replace(".html", "").replace("./", "");
+  const page = document.body.getAttribute("data-page");
+  document.querySelectorAll("[data-nav]").forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    const name = href.replace(".html", "").replace("./", "");
     if (page === name || (page === "portfolio" && name === "portfolio")) {
       link.classList.add("active");
     }
   });
   // Blog posts belong to the Blog section
   if (page === "post") {
-    document.querySelectorAll('[data-nav]').forEach(function (link) {
-      if ((link.getAttribute("href") || "").indexOf("blog") !== -1) {
+    document.querySelectorAll('[data-nav]').forEach((link) => {
+      if ((link.getAttribute("href") || "").includes("blog")) {
         link.classList.add("active");
       }
     });
   }
   // project.html belongs to the Work section
   if (page === "project") {
-    document.querySelectorAll('[data-nav]').forEach(function (link) {
-      if ((link.getAttribute("href") || "").indexOf("portfolio") !== -1) {
+    document.querySelectorAll('[data-nav]').forEach((link) => {
+      if ((link.getAttribute("href") || "").includes("portfolio")) {
         link.classList.add("active");
       }
     });
   }
 
   /* ---------- Mobile menu ---------- */
-  var toggle = document.getElementById("menuToggle");
-  var menu = document.getElementById("mobileMenu");
+  const toggle = document.getElementById("menuToggle");
+  const menu = document.getElementById("mobileMenu");
   if (toggle && menu) {
-    var closeMenu = function () {
+    const closeMenu = () => {
       menu.classList.remove("open");
       toggle.classList.remove("open");
       document.body.classList.remove("menu-open");
@@ -57,8 +57,8 @@
       menu.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
     };
-    toggle.addEventListener("click", function () {
-      var open = menu.classList.toggle("open");
+    toggle.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
       toggle.classList.toggle("open", open);
       document.body.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", String(open));
@@ -66,17 +66,17 @@
       menu.setAttribute("aria-hidden", String(!open));
       document.body.style.overflow = open ? "hidden" : "";
     });
-    menu.querySelectorAll("a").forEach(function (link) {
+    menu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeMenu);
     });
-    window.addEventListener("keydown", function (e) {
+    window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && menu.classList.contains("open")) closeMenu();
     });
   }
 
   /* ---------- Page fade transitions ---------- */
   // Fade the page in once everything is ready.
-  var revealPage = function () {
+  const revealPage = () => {
     document.body.classList.add("page-ready");
     document.body.classList.remove("page-leaving");
     document.dispatchEvent(new CustomEvent("page:ready"));
@@ -85,7 +85,7 @@
   if (document.readyState === "complete" || document.readyState === "interactive") {
     setTimeout(revealPage, 40);
   } else {
-    document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", () => {
       setTimeout(revealPage, 40);
     });
   }
@@ -93,22 +93,22 @@
   /* ---------- Site settings ----------
      These are the built-in defaults. The real values are kept in the admin
      (Site tab) and js/live.js applies them on top as soon as they load. */
-  var SITE = {
+  const SITE = {
     available: true,            // true = "Available for new projects", false = "Fully booked"
     whatsapp: "233545414923",   // number with country code, no + or spaces
     whatsappMessage: "Hi Kobby, I found your portfolio and I'd like to talk about a project."
   };
 
-  var fab = null;
+  let fab = null;
   function waLink() {
     return "https://wa.me/" + String(SITE.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent(SITE.whatsappMessage);
   }
 
   function renderSite() {
-    var link = waLink();
-    document.querySelectorAll("[data-whatsapp]").forEach(function (a) { a.href = link; });
+    const link = waLink();
+    document.querySelectorAll("[data-whatsapp]").forEach((a) => { a.href = link; });
     if (fab) fab.href = link;
-    document.querySelectorAll("[data-availability]").forEach(function (el) {
+    document.querySelectorAll("[data-availability]").forEach((el) => {
       el.classList.toggle("is-busy", !SITE.available);
       el.innerHTML = '<span class="availability-dot" aria-hidden="true"></span>' +
         (SITE.available ? "Available for new projects" : "Fully booked right now — message me to join the waitlist");
@@ -129,7 +129,7 @@
 
   // Called by js/live.js with the values saved in the admin.
   window.KobbySite = {
-    apply: function (s) {
+    apply: (s) => {
       if (!s) return;
       if (typeof s.available === "boolean") SITE.available = s.available;
       if (s.whatsapp && /\d{7,}/.test(String(s.whatsapp))) SITE.whatsapp = String(s.whatsapp);
@@ -139,10 +139,10 @@
   };
 
   // Fade out before navigating to an internal page.
-  document.addEventListener("click", function (e) {
-    var link = e.target.closest("a");
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a");
     if (!link) return;
-    var href = link.getAttribute("href");
+    const href = link.getAttribute("href");
     if (!href) return;
     // Skip anchors, new tabs, downloads, admin links and modifier clicks.
     if (
@@ -150,27 +150,27 @@
       link.target === "_blank" ||
       link.hasAttribute("download") ||
       e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
-      href.indexOf("admin/") !== -1 ||
-      (href.indexOf("://") !== -1 && href.indexOf(location.host) === -1)
+      href.includes("admin/") ||
+      (href.includes("://") && !href.includes(location.host))
     ) return;
 
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
     // Browsers that fade between pages natively (the "vt" flag, set in theme.js) do it themselves.
     if (document.documentElement.classList.contains("vt")) return;
 
     // Same page → let the browser handle it.
-    var targetPath = href.split("#")[0];
-    var currentPath = location.pathname.split("/").pop() || "index.html";
+    const targetPath = href.split("#")[0];
+    const currentPath = location.pathname.split("/").pop() || "index.html";
     if (targetPath === currentPath || targetPath === "") return;
 
     e.preventDefault();
     document.body.classList.add("page-leaving");
     // Safety: if navigation is ever blocked (extension, network), undo the
     // fade so the visitor is never left on an invisible page.
-    setTimeout(function () { document.body.classList.remove("page-leaving"); }, 1400);
-    setTimeout(function () { location.href = href; }, 320);
+    setTimeout(() => { document.body.classList.remove("page-leaving"); }, 1400);
+    setTimeout(() => { location.href = href; }, 320);
   });
 })();
 
@@ -180,20 +180,20 @@
    shrink the title just enough for it to fit. It grows back on bigger screens, and re-checks
    when the web font finishes loading, the screen turns, or a title is filled in later. */
 (function () {
-  var SELECTOR = ".page-title, .hero-line, .footer-title, .case-title, .qv-title";
-  var MIN_SCALE = 0.4;
+  const SELECTOR = ".page-title, .hero-line, .footer-title, .case-title, .qv-title";
+  const MIN_SCALE = 0.4;
 
   function widestWord(el) {
-    var max = 0;
-    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-    var node;
-    var range = document.createRange();
+    let max = 0;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    let node;
+    const range = document.createRange();
     while ((node = walker.nextNode())) {
       var re = /\S+/g, m, text = node.nodeValue;
       while ((m = re.exec(text))) {
         range.setStart(node, m.index);
         range.setEnd(node, m.index + m[0].length);
-        var w = range.getBoundingClientRect().width;
+        const w = range.getBoundingClientRect().width;
         if (w > max) max = w;
       }
     }
@@ -202,28 +202,28 @@
 
   function fit(el) {
     el.style.fontSize = "";
-    var cs = getComputedStyle(el);
+    const cs = getComputedStyle(el);
     if (cs.display === "none") return;
-    var avail = el.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+    const avail = el.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
     if (avail <= 0) return;
-    var need = widestWord(el);
+    const need = widestWord(el);
     if (need > avail) {
-      var size = parseFloat(cs.fontSize);
-      var next = Math.max(size * MIN_SCALE, Math.floor(size * (avail / need) * 0.97 * 10) / 10);
+      const size = parseFloat(cs.fontSize);
+      const next = Math.max(size * MIN_SCALE, Math.floor(size * (avail / need) * 0.97 * 10) / 10);
       el.style.fontSize = next + "px";
     }
   }
 
   function fitAll() {
-    var list = document.querySelectorAll(SELECTOR);
-    for (var i = 0; i < list.length; i++) fit(list[i]);
+    const list = document.querySelectorAll(SELECTOR);
+    for (let i = 0; i < list.length; i++) fit(list[i]);
   }
 
-  var pending = false;
+  let pending = false;
   function schedule() {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(function () { pending = false; fitAll(); });
+    requestAnimationFrame(() => { pending = false; fitAll(); });
   }
 
   fitAll();

@@ -13,7 +13,9 @@ How this site is protected, and what needs doing by hand.
 
 ## What protects visitors
 
-- **Content-Security-Policy** on every page: scripts only from this site and one pinned Supabase library URL, no inline scripts, no framing (`js/framebust.js` backs this up, since GitHub Pages can't send headers).
+- **Content-Security-Policy** on every page: scripts only from this site and one pinned Supabase library URL, no inline scripts, no `<style>` blocks, no framing (`js/framebust.js` backs this up, since GitHub Pages can't send headers). Plain http requests are upgraded to https (`upgrade-insecure-requests`).
+- **Direct video links** must be https; anything else is not shown.
+- **Admin pages** send no referrer to other sites.
 - **Blog posts written in the admin** are passed through an allow-list sanitizer (`blog-src/sanitize.py`) before they are published, so a post can never carry scripts.
 - **No secrets in the repo.** Only the public anon key is in the frontend, and it is safe by design because RLS does the guarding. Never add a `service_role` key to any file.
 - **Dependabot** keeps the GitHub Actions up to date (`.github/dependabot.yml`).
@@ -21,6 +23,13 @@ How this site is protected, and what needs doing by hand.
 ## If the phone with the authenticator is lost
 
 In the Supabase SQL Editor run `delete from auth.mfa_factors where user_id = '<your user id>';` then sign in with the password and set it up again.
+
+## Known limits (December 2026 review)
+
+- The Supabase library is loaded from jsDelivr at an exact pinned version. A checksum (SRI) is not added yet: it can't be verified from the build environment, and a wrong checksum would stop the whole site loading. Adding one is the next step when it can be tested.
+- GitHub Pages can't send security headers, so `frame-ancestors`, `X-Frame-Options` and `Permissions-Policy` can't be set. Moving to a host that can (Cloudflare Pages, Netlify) would close that gap.
+- `public.is_admin()` is callable by signed-in users on purpose: the row-level-security policies use it. It only returns true/false for the caller.
+- Turn on **leaked-password protection** in Supabase (Authentication → Password security) and **2-step sign-in on GitHub**.
 
 ## Reporting a problem
 
