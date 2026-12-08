@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "slug": "rgb-vs-cmyk-screen-vs-print",
+      "title": "RGB vs CMYK, Why Your Design Looks Different in Print",
+      "date": "2026-12-08",
+      "category": "Print",
+      "status": "live",
+      "source": "file"
+    },
+    {
       "slug": "social-media-image-sizes-and-safe-zones",
       "title": "Social Media Image Sizes and Safe Zones Made Simple",
       "date": "2026-12-05",
@@ -86,14 +94,6 @@
       "date": "2026-10-17",
       "category": "Branding",
       "status": "live",
-      "source": "file"
-    },
-    {
-      "slug": "rgb-vs-cmyk-screen-vs-print",
-      "title": "RGB vs CMYK, Why Your Design Looks Different in Print",
-      "date": "2026-12-08",
-      "category": "Print",
-      "status": "scheduled",
       "source": "file"
     },
     {
