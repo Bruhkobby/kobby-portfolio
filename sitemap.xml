@@ -38,9 +38,15 @@
   <!-- blog:start -->
   <url>
     <loc>https://bruhkobby.github.io/kobby-portfolio/blog.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/blog/pacing-and-rhythm-in-video-editing.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bruhkobby.github.io/kobby-portfolio/blog/rgb-vs-cmyk-screen-vs-print.html</loc>
