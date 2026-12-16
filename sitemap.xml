@@ -35,6 +35,53 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <!-- projects:start -->
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/project.html?slug=dunu-cuisine-brand-identity</loc><lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/project.html?slug=juvie-juice-flyer</loc><lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/project.html?slug=king-wizzino-banner</loc><lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/project.html?slug=premium-rolls-wholesale-flyer</loc><lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/project.html?slug=jessies-cakery-banana-cakes-flyer</loc><lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/project.html?slug=rcc-ogbojo-easter-sunday-flyer</loc><lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/project.html?slug=footies-by-freda-flyer</loc><lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/project.html?slug=ricas-closet-flyer</loc><lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bruhkobby.github.io/kobby-portfolio/project.html?slug=premium-rolls-menu-list</loc><lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- projects:end -->
   <!-- blog:start -->
   <url>
     <loc>https://bruhkobby.github.io/kobby-portfolio/blog.html</loc>

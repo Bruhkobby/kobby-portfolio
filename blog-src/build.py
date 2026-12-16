@@ -294,6 +294,48 @@ def build_sitemap(posts):
     sm.write_text(s, encoding="utf-8")
 
 
+def build_project_sitemap():
+    """Add every published project page to sitemap.xml (read with the public anon key).
+    If the database can't be reached, the existing block is left exactly as it was."""
+    import json, urllib.request, urllib.error
+    sm = ROOT / "sitemap.xml"
+    s = sm.read_text(encoding="utf-8")
+    if "<!-- projects:start -->" not in s or "<!-- projects:end -->" not in s:
+        return
+    cfg = (ROOT / "js" / "config.js").read_text(encoding="utf-8")
+    url = re.search(r'const SUPABASE_URL\s*=\s*"([^"]+)"', cfg)
+    key = re.search(r'const SUPABASE_ANON_KEY\s*=\s*"([^"]+)"', cfg)
+    if not (url and key):
+        return
+    req = urllib.request.Request(
+        url.group(1).rstrip("/") + "/rest/v1/projects?select=slug,updated_at&order=sort_order.asc,created_at.asc",
+        headers={"apikey": key.group(1), "Authorization": "Bearer " + key.group(1)})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            rows = json.load(r)
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        print(f"project sitemap: database not reachable ({e}); left as is")
+        return
+    entries = ""
+    for row in rows:
+        slug = row.get("slug") or ""
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+            continue
+        last = (row.get("updated_at") or "")[:10]
+        entries += f"""  <url>
+    <loc>{SITE}project.html?slug={slug}</loc>{f"<lastmod>{last}</lastmod>" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", last) else ""}
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+"""
+    if not entries:
+        return
+    s = re.sub(r"  <!-- projects:start -->.*?<!-- projects:end -->",
+               lambda m: "  <!-- projects:start -->\n" + entries + "  <!-- projects:end -->", s, flags=re.S)
+    sm.write_text(s, encoding="utf-8")
+    print(f"project sitemap: {entries.count('<url>')} projects")
+
+
 def build_manifest(live, upcoming):
     """blog/posts.json: lets the admin show which posts are live or scheduled."""
     def entry(p, status):
@@ -325,6 +367,7 @@ def main():
         build_post(head, tail, p, newer, older)
     build_feed(live)
     build_sitemap(live)
+    build_project_sitemap()
     build_manifest(live, upcoming)
 
     print(f"as of {as_of}: {len(live)} live, {len(upcoming)} scheduled")
