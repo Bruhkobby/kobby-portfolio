@@ -34,7 +34,7 @@ ADMIN_POSTS_DIR = ROOT / "blog-src" / "posts-admin"   # copied from the admin by
 OUT_DIR = ROOT / "blog"
 SITE = "https://bruhkobby.github.io/kobby-portfolio/"
 AUTHOR = "Kobby"
-BLOG_TITLE = "Blog"
+BLOG_TITLE = "Design & Video Editing Blog"
 BLOG_DESC = "Practical notes on branding, graphic design, motion and video, written for business owners and fellow creatives."
 
 
