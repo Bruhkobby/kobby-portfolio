@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "slug": "how-to-give-design-feedback",
+      "title": "How to Give Design Feedback That Gets Better Results",
+      "date": "2026-12-17",
+      "category": "Working Together",
+      "status": "live",
+      "source": "file"
+    },
+    {
       "slug": "logo-design-mistakes-to-avoid",
       "title": "7 Logo Design Mistakes to Avoid",
       "date": "2026-12-14",
@@ -110,14 +118,6 @@
       "date": "2026-10-17",
       "category": "Branding",
       "status": "live",
-      "source": "file"
-    },
-    {
-      "slug": "how-to-give-design-feedback",
-      "title": "How to Give Design Feedback That Gets Better Results",
-      "date": "2026-12-17",
-      "category": "Working Together",
-      "status": "scheduled",
       "source": "file"
     },
     {
