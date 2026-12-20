@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "slug": "typographic-hierarchy-make-layouts-easy-to-scan",
+      "title": "Typographic Hierarchy, Make Your Layouts Easy to Scan",
+      "date": "2026-12-20",
+      "category": "Design",
+      "status": "live",
+      "source": "file"
+    },
+    {
       "slug": "how-to-give-design-feedback",
       "title": "How to Give Design Feedback That Gets Better Results",
       "date": "2026-12-17",
@@ -118,14 +126,6 @@
       "date": "2026-10-17",
       "category": "Branding",
       "status": "live",
-      "source": "file"
-    },
-    {
-      "slug": "typographic-hierarchy-make-layouts-easy-to-scan",
-      "title": "Typographic Hierarchy, Make Your Layouts Easy to Scan",
-      "date": "2026-12-20",
-      "category": "Design",
-      "status": "scheduled",
       "source": "file"
     },
     {
