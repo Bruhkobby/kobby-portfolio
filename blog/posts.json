@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "slug": "preparing-files-for-print-bleed-margins-resolution",
+      "title": "Preparing Files for Print, Bleed, Margins and Resolution",
+      "date": "2026-12-23",
+      "category": "Print",
+      "status": "live",
+      "source": "file"
+    },
+    {
       "slug": "typographic-hierarchy-make-layouts-easy-to-scan",
       "title": "Typographic Hierarchy, Make Your Layouts Easy to Scan",
       "date": "2026-12-20",
@@ -126,14 +134,6 @@
       "date": "2026-10-17",
       "category": "Branding",
       "status": "live",
-      "source": "file"
-    },
-    {
-      "slug": "preparing-files-for-print-bleed-margins-resolution",
-      "title": "Preparing Files for Print, Bleed, Margins and Resolution",
-      "date": "2026-12-23",
-      "category": "Print",
-      "status": "scheduled",
       "source": "file"
     },
     {
