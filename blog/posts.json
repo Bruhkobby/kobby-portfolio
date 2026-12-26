@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "slug": "why-audio-is-half-of-your-video",
+      "title": "Why Audio Is Half of Your Video",
+      "date": "2026-12-26",
+      "category": "Video",
+      "status": "live",
+      "source": "file"
+    },
+    {
       "slug": "preparing-files-for-print-bleed-margins-resolution",
       "title": "Preparing Files for Print, Bleed, Margins and Resolution",
       "date": "2026-12-23",
@@ -134,14 +142,6 @@
       "date": "2026-10-17",
       "category": "Branding",
       "status": "live",
-      "source": "file"
-    },
-    {
-      "slug": "why-audio-is-half-of-your-video",
-      "title": "Why Audio Is Half of Your Video",
-      "date": "2026-12-26",
-      "category": "Video",
-      "status": "scheduled",
       "source": "file"
     }
   ]
