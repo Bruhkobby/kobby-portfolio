@@ -899,6 +899,7 @@ body.page-leaving { opacity: 0; transition: opacity 0.35s var(--ease); }
 .case-gallery .frame img { width: auto; max-width: 100%; height: auto; max-height: min(85vh, 56rem); object-fit: contain; transition: transform 1.1s var(--ease); }
 .case-gallery .frame:hover img { transform: scale(1.04); }
 .case-gallery .frame.tall { max-width: 62%; }
+.case-gallery-set { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .case-gallery-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.2rem, 2.5vw, 2.4rem); }
 .case-missing { color: var(--muted); font-style: italic; }
 

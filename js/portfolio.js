@@ -476,7 +476,8 @@
           (galleryImages.length
             ? '<div class="case-section" id="cs-gallery" data-reveal>' +
                 '<h2 class="case-section-label">Project Gallery</h2>' +
-                '<div class="case-gallery" style="padding:0;">' +
+                // Big sets (such as a poster series) show side by side instead of one long column.
+                '<div class="case-gallery' + (galleryImages.length >= 10 ? " case-gallery-set" : "") + '" style="padding:0;">' +
                   galleryImages.map((src, i) => {
                     return '<div class="frame"><img src="' + escapeAttr(src) + '" alt="' + escapeAttr(altFor(p, i + 2, p.title + " — gallery image " + (i + 1))) + '" loading="lazy" /></div>';
                   }).join("") +
